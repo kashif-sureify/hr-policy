@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-badge">FDE Project</div>
+          <h1>HR Policy<br />Agentic RAG</h1>
+          <p class="muted">
+            Private company HR knowledge first. External web only when evidence
+            is weak.
+          </p>
+        </div>
+        <div class="workflow-card">
+          <h3>LangGraph Workflow</h3>
+          <div class="flow-step">1. Route question</div>
+          <div class="flow-step">2. Retrieve private KB</div>
+          <div class="flow-step">3. Grade evidence</div>
+          <div class="flow-step">4. Web fallback if weak</div>
+          <div class="flow-step">5. Rewrite & retry</div>
+          <div class="flow-step">6. Grounded answer</div>
+        </div>
+        <button id="openUpload" class="secondary-btn">+ Add HR Document</button>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <span class="status-dot"></span>
+            <span>Employee Knowledge Copilot</span>
+          </div>
+          <span class="pill">Agentic RAG</span>
+        </header>
+        <section id="chat" class="chat-area">
+          <div class="message assistant">
+            <div class="avatar">HR</div>
+            <div class="bubble">
+              <strong
+                >How can I help with HR policies or employee support?</strong
+              >
+              <p>
+                Try: “How many annual leave days do employees receive?” or ask
+                something that may require current external employment
+                information.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="composer-wrap">
+          <div class="examples">
+            <button class="example">
+              How many annual leave days do employees receive?
+            </button>
+            <button class="example">What is our remote work policy?</button>
+            <button class="example">
+              What are the latest public holiday rules in India?
+            </button>
+          </div>
+          <form id="chatForm" class="composer">
+            <textarea
+              id="question"
+              rows="2"
+              placeholder="Ask an HR policy or employee support question..."
+              required
+            ></textarea>
+            <button type="submit" class="send-btn">Ask Agent</button>
+          </form>
+        </section>
+      </main>
+      <aside class="trace-panel">
+        <h2>Agent Trace</h2>
+        <p class="muted">Watch LangGraph decisions while the request runs.</p>
+        <div id="trace" class="trace-list">
+          <div class="empty">No request yet.</div>
+        </div>
+        <div class="source-box">
+          <span>Final Source</span>
+          <strong id="sourceUsed">—</strong>
+        </div>
+      </aside>
+    </div>
+    <div id="uploadModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Ingest HR Document</h2>
+          <button id="closeUpload">×</button>
+        </div>
+        <p class="muted">
+          Upload PDF, TXT, Markdown, or DOCX. The document is chunked, embedded,
+          and indexed into Pinecone.
+        </p>
+        <div class="password-field">
+          <input
+            id="adminKey"
+            type="password"
+            placeholder="Admin API key"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="toggleKey"
+            class="eye-btn"
+            aria-label="Show admin key"
+            aria-pressed="false"
+          >
+            <svg id="eyeOpen" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg id="eyeOff" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+              <line x1="1" y1="1" x2="23" y2="23" />
+            </svg>
+          </button>
+        </div>
+        <input id="fileInput" type="file" accept=".pdf,.txt,.md,.docx" />
+        <button id="uploadBtn" class="send-btn full upload-btn">
+          <span id="uploadSpinner" class="spinner hidden" aria-hidden="true"></span>
+          <span id="uploadBtnText">Index Document</span>
+        </button>
+        <div id="uploadStatus" class="upload-status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
