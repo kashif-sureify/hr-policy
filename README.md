@@ -6,16 +6,9 @@ An employee-facing assistant that answers HR policy questions from a private com
 
 ## How it works
 
-![Project architecture: users, web UI, FastAPI backend, LangGraph agentic RAG workflow, knowledge base, external tools, data layer and deployment](docs/architecture.png)
+![Architecture of the HR Policy Agentic RAG Copilot as built: users, web UI, FastAPI, LangGraph workflow, ingestion pipeline, external services, PostgreSQL and Docker Compose](docs/architecture-implemented.png)
 
-The numbered boxes on the right are the LangGraph workflow: route the question (1), retrieve from Pinecone (2), grade the evidence (3), then either answer from the knowledge base (4) or search the web (5), grade that (6), answer from it (7) or rewrite the query and retry (8), and finish with the answer, citations and trace (9).
-
-> **The diagram is the original design, and a few parts differ from what is built:**
-> - The data layer is **PostgreSQL**, not SQLite.
-> - Embeddings use **Gemini** (`gemini-embedding-001`), not all-MiniLM-L6-v2.
-> - The default Pinecone index is `hr-policy`, not `peopleprime-hr-kb`.
-> - The API currently has `/chat`, `/ingest` and `/health` (all under `/api`). `/upload`, `/feedback`, `/admin` and `/logs` are not implemented yet, and uploads go through `/ingest`.
-> - Nginx, the separate ingestion worker and the DigitalOcean setup are not part of this repository. Docker Compose runs the app and Postgres only.
+The diagram shows the system as it is implemented. The boxes inside the LangGraph panel are the real node names in `app/rag/workflow.py`. The editable source is [docs/architecture-implemented.svg](docs/architecture-implemented.svg). The original design sketch is kept in [docs/architecture.png](docs/architecture.png) for reference; it differs in places (SQLite instead of PostgreSQL, a different embedding model, and extra endpoints that are not built yet).
 
 - **Router** sends HR questions to the knowledge base and small talk straight to a reply.
 - **Graders** (an LLM with structured output) mark evidence `good` or `weak`. A failed call counts as `weak`, so the system never trusts evidence it could not check.

@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1060" viewBox="0 0 1700 1060" font-family="Noto Sans, DejaVu Sans, Liberation Sans, Arial, sans-serif"><rect width="1700" height="1060" fill="#f8fafc"/><defs><marker id="ah-475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ah-15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ah-b45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="ah-0e7490" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0e7490"/></marker><marker id="ah-be185d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#be185d"/></marker><marker id="ah-0f766e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs><text x="850.0" y="40" font-size="28" font-weight="bold" fill="#111827" text-anchor="middle" >HR Policy Agentic RAG Copilot - Architecture (as built)</text>
+<text x="850.0" y="68" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle" >From an employee question to a grounded, cited answer  |  FastAPI  -  LangGraph  -  Gemini  -  Pinecone  -  Tavily  -  PostgreSQL  -  Docker Compose</text>
+<rect x="20" y="95" width="150" height="530" rx="14" fill="#f3effe" stroke="#6d4fd6" stroke-width="1.5"/>
+<text x="36" y="123" font-size="17" font-weight="bold" fill="#6d4fd6" text-anchor="start" >Users</text>
+<circle cx="95" cy="170" r="20" fill="#7c5cff"/>
+<path d="M61,236 Q61,196 95,196 Q129,196 129,236 Z" fill="#7c5cff" opacity="0.85"/>
+<text x="95" y="285" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle" >Employee</text>
+<text x="95" y="304" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" >asks HR questions</text>
+<text x="95" y="321" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" >in the chat</text>
+<circle cx="95" cy="400" r="20" fill="#0ea5a4"/>
+<path d="M61,466 Q61,426 95,426 Q129,426 129,466 Z" fill="#0ea5a4" opacity="0.85"/>
+<text x="95" y="515" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle" >Admin</text>
+<text x="95" y="534" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" >uploads documents</text>
+<text x="95" y="551" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle" >with the admin key</text>
+<rect x="205" y="95" width="240" height="530" rx="14" fill="#effaf3" stroke="#15803d" stroke-width="1.5"/>
+<text x="221" y="123" font-size="17" font-weight="bold" fill="#15803d" text-anchor="start" >Web UI</text>
+<text x="221" y="145" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" >templates/index.html</text>
+<text x="221" y="162" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" >static/js/app.js, style.css</text>
+<rect x="221" y="180" width="208" height="150" rx="10" fill="#ffffff" stroke="#bfe5cd"/>
+<text x="235" y="205" font-size="14" font-weight="bold" fill="#166534" text-anchor="start" >HR Copilot</text>
+<rect x="235" y="217" width="180" height="26" rx="7" fill="#f1f5f9" stroke="#dbe3ec"/>
+<text x="243" y="234" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" >How many leave days do I get?</text>
+<rect x="235" y="251" width="180" height="26" rx="7" fill="#f1f5f9" stroke="#dbe3ec"/>
+<text x="243" y="268" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" >What is the remote work policy?</text>
+<rect x="235" y="287" width="136" height="28" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="243" y="305" font-size="11" font-weight="normal" fill="#94a3b8" text-anchor="start" >Ask a question...</text>
+<rect x="377" y="287" width="38" height="28" rx="7" fill="#22a06b"/>
+<text x="396" y="306" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle" >Ask</text>
+<text x="223" y="365" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start" >-  Chat with sources and citations</text>
+<text x="223" y="387" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start" >-  Agent trace panel</text>
+<text x="223" y="409" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start" >-  Final-source badge</text>
+<text x="223" y="431" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start" >-  Upload dialog for admins:</text>
+<text x="239" y="453" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start" >admin key (show / hide),</text>
+<text x="239" y="475" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start" >loader, success / error toast</text>
+<rect x="480" y="95" width="260" height="530" rx="14" fill="#eef7fd" stroke="#0369a1" stroke-width="1.5"/>
+<text x="496" y="123" font-size="17" font-weight="bold" fill="#0369a1" text-anchor="start" >Backend API (FastAPI)</text>
+<text x="496" y="141" font-size="11.5" font-weight="italic" fill="#0369a1" text-anchor="start" font-style="italic">JSON over HTTP</text>
+<rect x="496" y="145" width="228" height="60" rx="9" fill="#ffffff" stroke="#b6daf0"/>
+<text x="508" y="169" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="start" >GET</text>
+<text x="546" y="169" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start" >/api/health</text>
+<text x="508" y="191" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" >liveness check</text>
+<rect x="496" y="217" width="228" height="60" rx="9" fill="#ffffff" stroke="#b6daf0"/>
+<text x="508" y="241" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="start" >POST</text>
+<text x="546" y="241" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start" >/api/chat</text>
+<text x="508" y="263" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" >question, 2 to 500 chars</text>
+<rect x="496" y="289" width="228" height="60" rx="9" fill="#ffffff" stroke="#b6daf0"/>
+<text x="508" y="313" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="start" >POST</text>
+<text x="546" y="313" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start" >/api/ingest</text>
+<text x="508" y="335" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" >admin key, max 10 MB</text>
+<text x="496" y="385" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="start" >On startup</text>
+<text x="496" y="404" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >init_db() creates the audit table</text>
+<text x="496" y="435" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="start" >On every chat request</text>
+<text x="496" y="454" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >1. ask(question) runs the graph</text>
+<text x="496" y="472" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >2. write_audit() logs the result</text>
+<text x="496" y="490" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >3. returns answer, source_used,</text>
+<text x="496" y="508" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >    citations, trace, rewritten_query</text>
+<text x="496" y="545" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" >Errors are logged; clients only</text>
+<text x="496" y="562" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" >see a generic message. A failed</text>
+<text x="496" y="579" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" >audit write never loses an answer.</text>
+<rect x="775" y="95" width="905" height="530" rx="14" fill="#f6f3ff" stroke="#6d4fd6" stroke-width="1.5"/>
+<text x="791" y="123" font-size="17" font-weight="bold" fill="#6d4fd6" text-anchor="start" >LangGraph agentic RAG workflow  (app/rag/workflow.py)</text>
+<rect x="797" y="167" width="176" height="66" rx="9" fill="#ede7ff" stroke="#7c5cff" stroke-width="1.6"/>
+<text x="885.0" y="190" font-size="13" font-weight="bold" fill="#4c1d95" text-anchor="middle" >route_question</text>
+<text x="885.0" y="208" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >LLM router: kb or direct</text>
+<rect x="1017" y="167" width="176" height="66" rx="9" fill="#e3f0ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="1105.0" y="190" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle" >retrieve_kb</text>
+<text x="1105.0" y="208" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >Pinecone, top_k = 5</text>
+<rect x="1237" y="167" width="176" height="66" rx="9" fill="#fff4d6" stroke="#e0a000" stroke-width="1.6"/>
+<text x="1325.0" y="190" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle" >grade_kb</text>
+<text x="1325.0" y="208" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >LLM grader: good / weak</text>
+<rect x="1457" y="167" width="176" height="66" rx="9" fill="#dcf7e8" stroke="#22a06b" stroke-width="1.6"/>
+<text x="1545.0" y="190" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle" >generate_from_kb</text>
+<text x="1545.0" y="208" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >answer + KB sources</text>
+<text x="1545.0" y="225" font-size="10" font-weight="bold" fill="#22a06b" text-anchor="middle" >ends graph</text>
+<rect x="797" y="302" width="176" height="66" rx="9" fill="#dcf7e8" stroke="#22a06b" stroke-width="1.6"/>
+<text x="885.0" y="325" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle" >direct_answer</text>
+<text x="885.0" y="343" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >short friendly reply</text>
+<text x="885.0" y="360" font-size="10" font-weight="bold" fill="#22a06b" text-anchor="middle" >ends graph</text>
+<rect x="1237" y="287" width="176" height="66" rx="9" fill="#e3f0ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="1325.0" y="310" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle" >search_web</text>
+<text x="1325.0" y="328" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >Tavily, 3 results</text>
+<rect x="1237" y="407" width="176" height="66" rx="9" fill="#fff4d6" stroke="#e0a000" stroke-width="1.6"/>
+<text x="1325.0" y="430" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle" >grade_web</text>
+<text x="1325.0" y="448" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >LLM grader: good / weak</text>
+<rect x="1457" y="407" width="176" height="66" rx="9" fill="#dcf7e8" stroke="#22a06b" stroke-width="1.6"/>
+<text x="1545.0" y="430" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle" >generate_from_web</text>
+<text x="1545.0" y="448" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >answer + HR disclaimer</text>
+<text x="1545.0" y="465" font-size="10" font-weight="bold" fill="#22a06b" text-anchor="middle" >ends graph</text>
+<rect x="1017" y="514" width="176" height="66" rx="9" fill="#e0f7fa" stroke="#0aa3b5" stroke-width="1.6"/>
+<text x="1105.0" y="537" font-size="13" font-weight="bold" fill="#0e7490" text-anchor="middle" >rewrite_query</text>
+<text x="1105.0" y="555" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >new keywords, retry + 1</text>
+<rect x="1457" y="514" width="176" height="66" rx="9" fill="#eceff3" stroke="#8a94a3" stroke-width="1.6"/>
+<text x="1545.0" y="537" font-size="13" font-weight="bold" fill="#374151" text-anchor="middle" >insufficient</text>
+<text x="1545.0" y="555" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle" >asks user to contact HR</text>
+<text x="1545.0" y="572" font-size="10" font-weight="bold" fill="#8a94a3" text-anchor="middle" >ends graph</text>
+<rect x="1237" y="522" width="176" height="50" rx="25" fill="#ffffff" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="1325.0" y="543" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle" >retry_count &lt; 3 ?</text>
+<text x="1325.0" y="560" font-size="10.5" font-weight="normal" fill="#64748b" text-anchor="middle" >MAX_RETRIES</text>
+<polyline points="973,200.0 1017,200.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ah-475569)"/>
+<text x="995.0" y="194.0" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle" >kb</text>
+<polyline points="885.0,233 885.0,302" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ah-475569)"/>
+<text x="893.0" y="271.5" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="start" >direct</text>
+<polyline points="1193,200.0 1237,200.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ah-475569)"/>
+<polyline points="1413,200.0 1457,200.0" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#ah-15803d)"/>
+<text x="1435.0" y="194.0" font-size="11.5" font-weight="bold" fill="#15803d" text-anchor="middle" >good</text>
+<polyline points="1325.0,233 1325.0,287" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#ah-b45309)"/>
+<text x="1333.0" y="264.0" font-size="11.5" font-weight="bold" fill="#b45309" text-anchor="start" >weak</text>
+<polyline points="1325.0,353 1325.0,407" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ah-475569)"/>
+<polyline points="1413,440.0 1457,440.0" fill="none" stroke="#15803d" stroke-width="1.8" marker-end="url(#ah-15803d)"/>
+<text x="1435.0" y="434.0" font-size="11.5" font-weight="bold" fill="#15803d" text-anchor="middle" >good</text>
+<polyline points="1325.0,473 1325.0,522" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#ah-b45309)"/>
+<text x="1333.0" y="501.5" font-size="11.5" font-weight="bold" fill="#b45309" text-anchor="start" >weak</text>
+<polyline points="1237,547.0 1193,547.0" fill="none" stroke="#0e7490" stroke-width="1.8" marker-end="url(#ah-0e7490)"/>
+<text x="1215.0" y="541.0" font-size="11.5" font-weight="bold" fill="#0e7490" text-anchor="middle" >yes</text>
+<polyline points="1413,547.0 1457,547.0" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ah-475569)"/>
+<text x="1435.0" y="541.0" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle" >no</text>
+<polyline points="1105.0,514 1105.0,233" fill="none" stroke="#0e7490" stroke-width="1.8" marker-end="url(#ah-0e7490)"/>
+<text x="1114.0" y="365.5" font-size="11" font-weight="italic" fill="#0e7490" text-anchor="start" font-style="italic">retry with the</text>
+<text x="1114.0" y="380.5" font-size="11" font-weight="italic" fill="#0e7490" text-anchor="start" font-style="italic">rewritten query</text>
+<rect x="797" y="422" width="180" height="150" rx="9" fill="#ffffff" stroke="#c7b8f5" stroke-width="1.6"/>
+<text x="807" y="442" font-size="12" font-weight="bold" fill="#4c1d95" text-anchor="start" >Shared state (AgentState)</text>
+<text x="807" y="462" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" >question, current_query</text>
+<text x="807" y="479" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" >kb_docs, web_results</text>
+<text x="807" y="496" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" >kb_grade, web_grade</text>
+<text x="807" y="513" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" >retry_count, trace</text>
+<text x="807" y="530" font-size="11" font-weight="normal" fill="#334155" text-anchor="start" >citations, answer, source_used</text>
+<text x="807" y="556" font-size="10.5" font-weight="italic" fill="#6d28d9" text-anchor="start" font-style="italic">Checkpointed in Postgres</text>
+<rect x="797" y="592" width="14" height="14" rx="3" fill="#ede7ff" stroke="#7c5cff" stroke-width="1.4"/>
+<text x="817" y="603" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >router</text>
+<rect x="883.2" y="592" width="14" height="14" rx="3" fill="#e3f0ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="903.2" y="603" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >retrieval / search</text>
+<rect x="1049.8000000000002" y="592" width="14" height="14" rx="3" fill="#fff4d6" stroke="#e0a000" stroke-width="1.4"/>
+<text x="1069.8000000000002" y="603" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >LLM grader</text>
+<rect x="1162.8000000000002" y="592" width="14" height="14" rx="3" fill="#dcf7e8" stroke="#22a06b" stroke-width="1.4"/>
+<text x="1182.8000000000002" y="603" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >answer (ends graph)</text>
+<rect x="1336.1000000000001" y="592" width="14" height="14" rx="3" fill="#e0f7fa" stroke="#0aa3b5" stroke-width="1.4"/>
+<text x="1356.1000000000001" y="603" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >query rewrite</text>
+<rect x="1469.2000000000003" y="592" width="14" height="14" rx="3" fill="#eceff3" stroke="#8a94a3" stroke-width="1.4"/>
+<text x="1489.2000000000003" y="603" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >fallback</text>
+<polyline points="170,330 205,330" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ah-475569)"/>
+<polyline points="445,330 480,330" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ah-475569)"/>
+<polyline points="740,330 775,330" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#ah-475569)"/>
+<rect x="20" y="655" width="785" height="375" rx="14" fill="#fff8ec" stroke="#b45309" stroke-width="1.5"/>
+<text x="36" y="683" font-size="17" font-weight="bold" fill="#b45309" text-anchor="start" >Ingestion pipeline  (upload or ingest_sample_kb.py)</text>
+<rect x="34" y="707" width="140" height="150" rx="9" fill="#fff1d1" stroke="#e0a000" stroke-width="1.6"/>
+<text x="104.0" y="731" font-size="13.5" font-weight="bold" fill="#1f2937" text-anchor="middle" >1. Source</text>
+<text x="104.0" y="755" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >UI upload via</text>
+<text x="104.0" y="773" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >POST /api/ingest</text>
+<text x="104.0" y="791" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >or data/sample_kb</text>
+<text x="104.0" y="809" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" ></text>
+<text x="104.0" y="827" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >Saved to ./uploads</text>
+<polyline points="174,782 188,782" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#ah-b45309)"/>
+<rect x="188" y="707" width="140" height="150" rx="9" fill="#fff1d1" stroke="#e0a000" stroke-width="1.6"/>
+<text x="258.0" y="731" font-size="13.5" font-weight="bold" fill="#1f2937" text-anchor="middle" >2. Load</text>
+<text x="258.0" y="755" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >load_document()</text>
+<text x="258.0" y="773" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >PDF, DOCX, TXT, MD</text>
+<text x="258.0" y="791" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >DOCX tables kept</text>
+<text x="258.0" y="809" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" ></text>
+<text x="258.0" y="827" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >ingestion.py</text>
+<polyline points="328,782 342,782" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#ah-b45309)"/>
+<rect x="342" y="707" width="140" height="150" rx="9" fill="#fff1d1" stroke="#e0a000" stroke-width="1.6"/>
+<text x="412.0" y="731" font-size="13.5" font-weight="bold" fill="#1f2937" text-anchor="middle" >3. Chunk</text>
+<text x="412.0" y="755" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >chunk_document()</text>
+<text x="412.0" y="773" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >900 characters</text>
+<text x="412.0" y="791" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >120 overlap</text>
+<text x="412.0" y="809" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >paragraph-aware</text>
+<text x="412.0" y="827" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >split</text>
+<polyline points="482,782 496,782" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#ah-b45309)"/>
+<rect x="496" y="707" width="140" height="150" rx="9" fill="#e3f0ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="566.0" y="731" font-size="13.5" font-weight="bold" fill="#1f2937" text-anchor="middle" >4. Embed</text>
+<text x="566.0" y="755" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >Google Gemini</text>
+<text x="566.0" y="773" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >gemini-embedding-001</text>
+<text x="566.0" y="791" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >3072 dimensions</text>
+<text x="566.0" y="809" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" ></text>
+<text x="566.0" y="827" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >output_dimensionality</text>
+<polyline points="636,782 650,782" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#ah-b45309)"/>
+<rect x="650" y="707" width="140" height="150" rx="9" fill="#e3f0ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="720.0" y="731" font-size="13.5" font-weight="bold" fill="#1f2937" text-anchor="middle" >5. Index</text>
+<text x="720.0" y="755" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >Pinecone (serverless)</text>
+<text x="720.0" y="773" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >index: hr-policy</text>
+<text x="720.0" y="791" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >metric: cosine</text>
+<text x="720.0" y="809" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >namespace from .env</text>
+<text x="720.0" y="827" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle" >auto-created</text>
+<rect x="34" y="880" width="757" height="125" rx="10" fill="#ffffff" stroke="#f0d9a8"/>
+<text x="48" y="905" font-size="13" font-weight="bold" fill="#b45309" text-anchor="start" >At question time</text>
+<text x="48" y="929" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >retrieve_kb embeds the query with the same Gemini model, then reads the same Pinecone index.</text>
+<text x="48" y="951" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >The retriever returns the 5 closest chunks; their source file names become the citations.</text>
+<text x="48" y="973" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >The index dimension is checked on startup: a mismatch raises an error instead of deleting data.</text>
+<rect x="830" y="655" width="265" height="375" rx="14" fill="#fdf0f6" stroke="#be185d" stroke-width="1.5"/>
+<text x="846" y="683" font-size="17" font-weight="bold" fill="#be185d" text-anchor="start" >External services</text>
+<rect x="846" y="703" width="233" height="106" rx="9" fill="#fde4ef" stroke="#e9a3c4" stroke-width="1.6"/>
+<text x="860" y="725" font-size="14" font-weight="bold" fill="#9d174d" text-anchor="start" >Google Gemini</text>
+<text x="860" y="745" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >chat model: router, graders,</text>
+<text x="860" y="762" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >query rewrite, all answers</text>
+<text x="860" y="779" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >embeddings for ingestion</text>
+<text x="860" y="796" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >and retrieval</text>
+<rect x="846" y="821" width="233" height="72" rx="9" fill="#fde4ef" stroke="#e9a3c4" stroke-width="1.6"/>
+<text x="860" y="843" font-size="14" font-weight="bold" fill="#9d174d" text-anchor="start" >Pinecone</text>
+<text x="860" y="863" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >vector store, semantic search</text>
+<text x="860" y="880" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >(the private HR knowledge base)</text>
+<rect x="846" y="905" width="233" height="72" rx="9" fill="#fde4ef" stroke="#e9a3c4" stroke-width="1.6"/>
+<text x="860" y="927" font-size="14" font-weight="bold" fill="#9d174d" text-anchor="start" >Tavily</text>
+<text x="860" y="947" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >web search, used only when</text>
+<text x="860" y="964" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >the private evidence is weak</text>
+<rect x="1120" y="655" width="270" height="375" rx="14" fill="#edf9f7" stroke="#0f766e" stroke-width="1.5"/>
+<text x="1136" y="683" font-size="17" font-weight="bold" fill="#0f766e" text-anchor="start" >Data layer (PostgreSQL 16)</text>
+<text x="1136" y="711" font-size="14" font-weight="bold" fill="#0f766e" text-anchor="start" >query_audit</text>
+<text x="1136" y="731" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >id, created_at (timestamptz)</text>
+<text x="1136" y="749" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >question, source_used</text>
+<text x="1136" y="767" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >trace (JSONB step list)</text>
+<text x="1136" y="785" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >written after every chat</text>
+<text x="1136" y="830" font-size="14" font-weight="bold" fill="#0f766e" text-anchor="start" >LangGraph checkpoints</text>
+<text x="1136" y="850" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >checkpoints, checkpoint_blobs,</text>
+<text x="1136" y="868" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >checkpoint_writes</text>
+<text x="1136" y="886" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >one thread per question</text>
+<text x="1136" y="904" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >(PostgresSaver)</text>
+<text x="1136" y="950" font-size="12.5" font-weight="bold" fill="#0f766e" text-anchor="start" >Persistent Docker volume</text>
+<text x="1136" y="968" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >pgdata survives restarts.</text>
+<text x="1136" y="986" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >Inspect with psql in the container.</text>
+<rect x="1415" y="655" width="265" height="375" rx="14" fill="#eef3ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="1431" y="683" font-size="17" font-weight="bold" fill="#1d4ed8" text-anchor="start" >Deployment (Compose)</text>
+<rect x="1431" y="703" width="233" height="66" rx="9" fill="#dfe9ff" stroke="#7aa2f7" stroke-width="1.6"/>
+<text x="1445" y="725" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="start" >app</text>
+<text x="1445" y="744" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >FastAPI + uvicorn, port 8080</text>
+<text x="1445" y="760" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >non-root user, health check</text>
+<rect x="1431" y="781" width="233" height="66" rx="9" fill="#dfe9ff" stroke="#7aa2f7" stroke-width="1.6"/>
+<text x="1445" y="803" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="start" >postgres</text>
+<text x="1445" y="822" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >Postgres 16, host port 5435</text>
+<text x="1445" y="838" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="start" >health check, init script</text>
+<text x="1431" y="881" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >app waits for a healthy postgres</text>
+<text x="1431" y="899" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >secrets come from .env at run time</text>
+<text x="1431" y="917" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >(never baked into the image)</text>
+<text x="1431" y="935" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >./uploads is mounted from the host</text>
+<text x="1431" y="971" font-size="12.5" font-weight="bold" fill="#1d4ed8" text-anchor="start" >Local alternative</text>
+<text x="1431" y="989" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >python run.py  (port 8000)</text>
+<text x="1431" y="1007" font-size="12" font-weight="normal" fill="#334155" text-anchor="start" >plus docker compose up -d postgres</text>
+<polyline points="960,625 960,655" fill="none" stroke="#be185d" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-be185d)"/>
+<text x="968" y="645" font-size="11" font-weight="bold" fill="#be185d" text-anchor="start" >LLM, vector and web calls</text>
+<polyline points="1255,625 1255,655" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-0f766e)"/>
+<text x="1263" y="645" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="start" >audit rows + checkpoints</text>
+<text x="850.0" y="1048" font-size="11" font-weight="normal" fill="#94a3b8" text-anchor="middle" >Generated from the implementation in this repository. Source: docs/architecture-implemented.svg.</text></svg>
