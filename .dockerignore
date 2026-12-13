@@ -1,0 +1,30 @@
+# Secrets and local config: pass these at run time, never bake them into the image
+.env
+.env.*
+!.env.example
+
+# Environments, caches, VCS
+.venv
+venv
+env
+__pycache__
+*.pyc
+.git
+.gitignore
+.pytest_cache
+.mypy_cache
+
+# Runtime data and local-only files
+uploads
+data
+Agentic-Rag
+tests
+*.ipynb
+*.md
+LICENSE
+
+# Docker files themselves
+Dockerfile
+docker-compose.yml
+.dockerignore
+db
